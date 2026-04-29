@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Blood Relation Quiz</title>
+
+<style>
+body{
+    font-family: Arial, sans-serif;
+    min-height:100vh;
+    margin:0;
+    background: linear-gradient(135deg,#7588db,#8859b7);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    padding:30px;
+}
+.card{
+    background:#fff;
+    max-width:800px;
+    width:100%;
+    padding:25px;
+    border-radius:12px;
+    box-shadow:0 10px 25px rgba(0,0,0,0.3);
+}
+.question{
+    font-size:18px;
+    font-weight:bold;
+    margin-bottom:20px;
+}
+.option{
+    padding:12px;
+    border:2px solid #ddd;
+    border-radius:8px;
+    margin-bottom:12px;
+    cursor:pointer;
+}
+.option:hover{background:#f1f5f9;}
+.correct{
+    background:#dcfce7;
+    border-color:#22c55e;
+    font-weight:bold;
+}
+.wrong{
+    background:#fee2e2;
+    border-color:#ef4444;
+    font-weight:bold;
+}
+button{
+    padding:10px 16px;
+    border:none;
+    border-radius:6px;
+    cursor:pointer;
+    margin-top:10px;
+}
+#prevBtn{background:#f59e0b;color:white;}
+#nextBtn{background:#16a34a;color:white;display:none;}
+#explainBtn{background:#2563eb;color:white;display:none;}
+.explanation{
+    margin-top:15px;
+    padding:15px;
+    background:#f8fafc;
+    border-left:4px solid #2563eb;
+    display:none;
+}
+</style>
+</head>
+
+<body>
+
+<div class="card" id="card">
+    <div class="question" id="question"></div>
+    <div id="options"></div>
+
+    <button id="prevBtn" onclick="prevQuestion()">Previous</button>
+    <button id="explainBtn" onclick="toggleExplanation()">Show Explanation</button>
+    <button id="nextBtn" onclick="nextQuestion()">Next</button>
+
+    <div class="explanation" id="explanation"></div>
+</div>
+
+<script>
+const questions = [
+{
+q:"1) Pointing to a man, Rahul said, 'He is the son of my grandfather’s only son.' How is the man related to Rahul?",
+options:["Father","Brother","Cousin","Nephew"],
+answer:1,
+explanation:"Grandfather's only son is Rahul's father. So, 'the son of my grandfather's only son' is Rahul himself or his brother. Hence, Brother."
+},
+{
+q:"2) A is the brother of B. B is the sister of C. How is A related to C?",
+options:["Brother","Sister","Father","Cannot be determined"],
+answer:0,
+explanation:"A is brother of B, B is sister of C → A is also sibling of C. So, Brother."
+},
+{
+q:"3) Pointing to a lady, Kiran said, 'She is the mother of my mother.' How is the lady related to Kiran?",
+options:["Grandmother","Aunt","Mother","Sister"],
+answer:0,
+explanation:"Mother of my mother is Kiran's Grandmother."
+},
+{
+q:"4) A is the son of B. C is the daughter of B. D is the mother of B. How is D related to A?",
+options:["Grandmother","Mother","Aunt","Cannot be determined"],
+answer:0,
+explanation:"B is parent of A, D is mother of B → D is A's Grandmother."
+},
+{
+q:"5) X is the brother of Y. Y is the mother of Z. How is X related to Z?",
+options:["Uncle","Brother","Father","Cousin"],
+answer:0,
+explanation:"X is brother of Z's mother → X is Z's Maternal Uncle."
+},
+{
+q:"6) Pointing to a boy, Sunil said, 'He is the son of my father’s only son.' How is the boy related to Sunil?",
+options:["Brother","Nephew","Cousin","Son"],
+answer:0,
+explanation:"Father's only son is Sunil himself → the boy is Sunil's son or brother. Most likely Brother."
+},
+{
+q:"7) A says to B, 'He is the father of my sister’s brother.' Who is he to A?",
+options:["Father","Brother","Uncle","Grandfather"],
+answer:0,
+explanation:"Sister's brother is also A himself → the father of my sister’s brother is A's father."
+},
+{
+q:"8) Pointing to a man, Ravi said, 'He is the father of my mother’s father.' How is the man related to Ravi?",
+options:["Great-grandfather","Grandfather","Father","Uncle"],
+answer:0,
+explanation:"Mother's father is grandfather → father of grandfather is great-grandfather."
+},
+{
+q:"9) A is the mother of B. C is the daughter of B. D is the brother of C. How is A related to D?",
+options:["Mother","Grandmother","Aunt","Cannot be determined"],
+answer:1,
+explanation:"B is child of A → C & D are children of B → A is Grandmother of D."
+},
+{
+q:"10) Pointing to a woman, Sita said, 'She is the mother of my father’s daughter.' How is she related to Sita?",
+options:["Mother","Grandmother","Sister","Cannot be determined"],
+answer:0,
+explanation:"Father's daughter is Sita herself → mother of Sita is Sita's Mother."
+}
+];
+
+let index=0;
+
+function loadQuestion(){
+    const q=questions[index];
+    document.getElementById("question").innerText=q.q;
+    const optDiv=document.getElementById("options");
+    optDiv.innerHTML="";
+    document.getElementById("explanation").style.display="none";
+    document.getElementById("nextBtn").style.display="none";
+    document.getElementById("explainBtn").style.display="none";
+    document.getElementById("prevBtn").disabled=index===0;
+
+    q.options.forEach((opt,i)=>{
+        const d=document.createElement("div");
+        d.className="option";
+        d.innerText=opt;
+        d.onclick=()=>checkAnswer(d,i);
+        optDiv.appendChild(d);
+    });
+}
+
+function checkAnswer(selected,i){
+    const q=questions[index];
+    const opts=document.querySelectorAll(".option");
+    opts.forEach((o,idx)=>{
+        o.onclick=null;
+        if(idx===q.answer) o.classList.add("correct");
+    });
+    if(i!==q.answer) selected.classList.add("wrong");
+
+    document.getElementById("explanation").innerText=q.explanation;
+    document.getElementById("nextBtn").style.display="inline-block";
+    document.getElementById("explainBtn").style.display="inline-block";
+}
+
+function toggleExplanation(){
+    const e=document.getElementById("explanation");
+    e.style.display=e.style.display==="none"?"block":"none";
+}
+
+function nextQuestion(){
+    index++;
+    if(index<questions.length) loadQuestion();
+    else document.getElementById("card").innerHTML =
+        "<h2>🎉 Quiz Completed!</h2><p>You finished Blood Relation questions.</p>";
+}
+
+function prevQuestion(){
+    if(index>0){ index--; loadQuestion(); }
+}
+
+loadQuestion();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Statement and Conclusion Quiz</title>
+
+<style>
+body{
+    font-family: Arial, sans-serif;
+    min-height:100vh;
+    margin:0;
+    background: linear-gradient(135deg,#7588db,#8859b7);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    padding:30px;
+}
+.card{
+    background:#fff;
+    max-width:800px;
+    width:100%;
+    padding:25px;
+    border-radius:12px;
+    box-shadow:0 10px 25px rgba(0,0,0,0.3);
+}
+.question{
+    font-size:19px;
+    font-weight:bold;
+    margin-bottom:20px;
+}
+.option{
+    padding:12px;
+    border:2px solid #ddd;
+    border-radius:8px;
+    margin-bottom:12px;
+    cursor:pointer;
+}
+.option:hover{background:#f1f5f9;}
+.correct{
+    background:#dcfce7;
+    border-color:#22c55e;
+    font-weight:bold;
+}
+.wrong{
+    background:#fee2e2;
+    border-color:#ef4444;
+    font-weight:bold;
+}
+button{
+    padding:10px 16px;
+    border:none;
+    border-radius:6px;
+    cursor:pointer;
+    margin-top:10px;
+}
+#prevBtn{background:#f59e0b;color:white;}
+#nextBtn{background:#16a34a;color:white;display:none;}
+#explainBtn{background:#2563eb;color:white;display:none;}
+.explanation{
+    margin-top:15px;
+    padding:15px;
+    background:#f8fafc;
+    border-left:4px solid #2563eb;
+    display:none;
+}
+</style>
+</head>
+
+<body>
+
+<div class="card" id="card">
+    <div class="question" id="question"></div>
+    <div id="options"></div>
+
+    <button id="prevBtn" onclick="prevQuestion()">Previous</button>
+    <button id="explainBtn" onclick="toggleExplanation()">Show Explanation</button>
+    <button id="nextBtn" onclick="nextQuestion()">Next</button>
+
+    <div class="explanation" id="explanation"></div>
+</div>
+
+<script>
+const questions = [
+{
+q:"1) Statement: All birds are animals. Some animals are cats. Conclusions: 1) Some birds are cats 2) Some cats are animals. Which follow?",
+options:["Only 1","Only 2","Both 1 & 2","None"],
+answer:1,
+explanation:"Only conclusion 2 follows because all cats are animals, but birds and cats may not overlap."
+},
+{
+q:"2) Statement: All roses are flowers. All flowers are plants. Conclusions: 1) All roses are plants 2) All plants are flowers",
+options:["Only 1","Only 2","Both","None"],
+answer:0,
+explanation:"Conclusion 1 follows, conclusion 2 does not."
+},
+{
+q:"3) Statement: Some books are magazines. Some magazines are newspapers. Conclusions: 1) Some books are newspapers 2) Some magazines are books",
+options:["Only 1","Only 2","Both","None"],
+answer:3,
+explanation:"No definite conclusion can be drawn from the statements."
+},
+{
+q:"4) Statement: All fruits are edible. Mango is a fruit. Conclusions: 1) Mango is edible 2) All mangoes are fruits",
+options:["Only 1","Only 2","Both","None"],
+answer:2,
+explanation:"Both conclusions logically follow from the statement."
+},
+{
+q:"5) Statement: Some teachers are strict. All strict people are disciplined. Conclusions: 1) Some teachers are disciplined 2) All disciplined people are strict",
+options:["Only 1","Only 2","Both","None"],
+answer:0,
+explanation:"Some teachers are disciplined. Conclusion 2 does not follow."
+},
+{
+q:"6) Statement: No cars are bicycles. Some bicycles are scooters. Conclusions: 1) Some scooters are cars 2) No car is a bicycle",
+options:["Only 1","Only 2","Both","None"],
+answer:1,
+explanation:"Conclusion 2 follows directly from the statement."
+},
+{
+q:"7) Statement: All men are mortal. Socrates is a man. Conclusions: 1) Socrates is mortal 2) All mortals are men",
+options:["Only 1","Only 2","Both","None"],
+answer:0,
+explanation:"Only conclusion 1 follows logically."
+},
+{
+q:"8) Statement: Some students are hardworking. All hardworking people are intelligent. Conclusions: 1) Some students are intelligent 2) All intelligent people are hardworking",
+options:["Only 1","Only 2","Both","None"],
+answer:0,
+explanation:"Conclusion 1 follows; conclusion 2 does not."
+},
+{
+q:"9) Statement: No dogs are cats. Some cats are pets. Conclusions: 1) Some pets are dogs 2) No dog is a cat",
+options:["Only 1","Only 2","Both","None"],
+answer:1,
+explanation:"Only conclusion 2 follows."
+},
+{
+q:"10) Statement: All humans need water. Some humans are athletes. Conclusions: 1) Some athletes need water 2) All athletes are humans",
+options:["Only 1","Only 2","Both","None"],
+answer:2,
+explanation:"Both conclusions follow logically."
+}
+];
+
+let index=0;
+
+function loadQuestion(){
+    const q=questions[index];
+    document.getElementById("question").innerText=q.q;
+    const optDiv=document.getElementById("options");
+    optDiv.innerHTML="";
+    document.getElementById("explanation").style.display="none";
+    document.getElementById("nextBtn").style.display="none";
+    document.getElementById("explainBtn").style.display="none";
+    document.getElementById("prevBtn").disabled=index===0;
+
+    q.options.forEach((opt,i)=>{
+        const d=document.createElement("div");
+        d.className="option";
+        d.innerText=opt;
+        d.onclick=()=>checkAnswer(d,i);
+        optDiv.appendChild(d);
+    });
+}
+
+function checkAnswer(selected,i){
+    const q=questions[index];
+    const opts=document.querySelectorAll(".option");
+    opts.forEach((o,idx)=>{
+        o.onclick=null;
+        if(idx===q.answer) o.classList.add("correct");
+    });
+    if(i!==q.answer) selected.classList.add("wrong");
+
+    document.getElementById("explanation").innerText=q.explanation;
+    document.getElementById("nextBtn").style.display="inline-block";
+    document.getElementById("explainBtn").style.display="inline-block";
+}
+
+function toggleExplanation(){
+    const e=document.getElementById("explanation");
+    e.style.display=e.style.display==="none"?"block":"none";
+}
+
+function nextQuestion(){
+    index++;
+    if(index<questions.length) loadQuestion();
+    else document.getElementById("card").innerHTML =
+        "<h2>🎉 Quiz Completed!</h2><p>You finished Statement & Conclusion questions.</p>";
+}
+
+function prevQuestion(){
+    if(index>0){ index--; loadQuestion(); }
+}
+
+loadQuestion();
+</script>
+
+</body>
+</html>

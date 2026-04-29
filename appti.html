@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Aptitude</title>
+
+  <style>
+    :root {
+      --accent: #2b6cb0;
+      --accent-light: #63b3ed;
+      --muted: #818182;
+      --bg: #dcdee2;
+      --white: #f6f0f4;
+    }
+
+    body {
+      font-family: "Inter", system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+      margin: 0;
+      background: var(--bg);
+      color: #0f172a;
+      line-height: 1.6;
+    }
+
+    header {
+      background: linear-gradient(90deg, var(--accent), #3182ce);
+      color: white;
+      padding: 60px 20px;
+      text-align: center;
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 44px;
+      letter-spacing: -1px;
+    }
+
+    header p.lead {
+      margin-top: 10px;
+      color: rgba(233, 230, 232, 0.9);
+      font-size: 18px;
+    }
+
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 40px 20px;
+    }
+
+    h2.section-title {
+      text-align: center;
+      margin-bottom: 30px;
+      font-size: 26px;
+      color: var(--accent);
+      position: relative;
+    }
+
+    h2.section-title::after {
+      content: "";
+      width: 60px;
+      height: 4px;
+      background: var(--accent);
+      display: block;
+      margin: 10px auto 0;
+      border-radius: 2px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+      margin-top: 24px;
+    }
+
+    .card {
+      background: var(--white);
+      border-radius: 16px;
+      padding: 24px;
+      box-shadow: 0 6px 18px rgba(2, 6, 23, 0.08);
+      transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 6px;
+      background: var(--accent);
+      opacity: 0;
+      transition: opacity 0.3s;
+    }
+
+    .card:hover::before {
+      opacity: 1;
+    }
+
+    .card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 12px 30px rgba(2, 6, 23, 0.12);
+    }
+
+    .card h3 {
+      margin: 0 0 10px 0;
+      font-size: 20px;
+      color: #1e293b;
+    }
+
+    .button {
+      display: inline-block;
+      padding: 10px 16px;
+      border-radius: 10px;
+      background: var(--accent);
+      color: rgb(253, 246, 252);
+      text-decoration: none;
+      font-weight: 600;
+      margin-top: 12px;
+      transition: background 0.2s;
+    }
+
+    .button:hover {
+      background: var(--accent-light);
+    }
+
+    footer {
+      padding: 24px;
+      text-align: center;
+      color: var(--muted);
+      background: #e2e8f0;
+      margin-top: 40px;
+    }
+
+    @media (max-width: 520px) {
+      header {
+        padding: 36px 16px;
+      }
+      header h1 {
+        font-size: 30px;
+      }
+      .card {
+        padding: 20px;
+      }
+    }
+    /* ---------- Animations ---------- */
+@keyframes fadeSlideUp {
+  0% {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes floatIcon {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+@keyframes pulseBtn {
+  0% {
+    box-shadow: 0 0 0 0 rgba(255,255,255,0.6);
+  }
+  70% {
+    box-shadow: 0 0 0 14px rgba(255,255,255,0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(255,255,255,0);
+  }
+}
+
+/* ---------- Apply Animations ---------- */
+
+.hero {
+  animation: fadeSlideUp 1s ease forwards;
+}
+
+.hero h1 {
+  animation: fadeSlideUp 1s ease forwards;
+  animation-delay: 0.2s;
+}
+
+.hero p {
+  animation: fadeSlideUp 1s ease forwards;
+  animation-delay: 0.4s;
+}
+
+.skills {
+  animation: fadeSlideUp 1s ease forwards;
+  animation-delay: 0.6s;
+}
+
+.skill i {
+  animation: floatIcon 2.5s ease-in-out infinite;
+}
+
+.btn {
+  animation: fadeSlideUp 1s ease forwards, pulseBtn 2.5s infinite;
+  animation-delay: 0.8s;
+}
+
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Aptitude</h1>
+    <p class="lead">Sharpen your problem solving — quick lessons, practice questions and explanations.</p>
+  </header>
+
+  <main class="container">
+    <h2 class="section-title">Explore Categories</h2>
+    <div class="grid">
+     
+      <article class="card">
+        <h3>Quantitative Questions</h3>
+        <a class="button" href="quanty.html">Start Practice</a>
+      </article>
+
+      <article class="card">
+        <h3>Reasoning Questions</h3>
+        <a class="button" href="reasoning.html">Start Practice</a>
+      </article>
+
+      <article class="card">
+        <h3>Verbal Ability Questions</h3>
+        <a class="button" href="verbal.html">Start Practice</a>
+      </article>
+
+      <article class="card">
+        <h3>Pseudo-code Questions</h3>
+        <a class="button" href="pseudo.html">Start Practice</a>
+      </article>
+
+      <article class="card">
+        <h3>Numerical Puzzle Questions</h3>
+        <a class="button" href="puzzle.html">Start Practice</a>
+      </article>
+      
+    </div>
+  </main>
+
+  <footer>
+    © 2026 Aptitude | Designed with ❤️ to boost your skills
+  </footer>
+</body>
+</html> 
+
+
+
+

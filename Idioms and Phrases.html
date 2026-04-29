@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Idioms and Phrases Quiz</title>
+
+<style>
+body{
+    margin:0;
+    min-height:100vh;
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg,#7588db,#8859b7);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    padding:30px;
+}
+.card{
+    background:#ffffff;
+    max-width:900px;
+    width:100%;
+    padding:25px;
+    border-radius:14px;
+    box-shadow:0 15px 30px rgba(0,0,0,0.3);
+}
+.question{
+    font-size:18px;
+    font-weight:bold;
+    margin-bottom:18px;
+}
+.option{
+    padding:12px;
+    border:2px solid #e5e7eb;
+    border-radius:8px;
+    margin-bottom:12px;
+    cursor:pointer;
+}
+.option:hover{background:#f9fafb;}
+.correct{
+    background:#dcfce7;
+    border-color:#22c55e;
+    font-weight:bold;
+}
+.wrong{
+    background:#fee2e2;
+    border-color:#ef4444;
+    font-weight:bold;
+}
+button{
+    padding:10px 16px;
+    border:none;
+    border-radius:6px;
+    cursor:pointer;
+    margin-top:12px;
+}
+#prevBtn{background:#f59e0b;color:#fff;}
+#nextBtn{background:#16a34a;color:#fff;display:none;}
+#explainBtn{background:#2563eb;color:#fff;display:none;}
+.explanation{
+    margin-top:15px;
+    padding:15px;
+    background:#f1f5f9;
+    border-left:4px solid #2563eb;
+    display:none;
+}
+</style>
+</head>
+
+<body>
+
+<div class="card" id="card">
+    <div class="question" id="question"></div>
+    <div id="options"></div>
+
+    <button id="prevBtn" onclick="prevQuestion()">Previous</button>
+    <button id="explainBtn" onclick="toggleExplanation()">Show Explanation</button>
+    <button id="nextBtn" onclick="nextQuestion()">Next</button>
+
+    <div class="explanation" id="explanation"></div>
+</div>
+
+<script>
+const questions = [
+{
+q:"1) To hit the nail on the head means:",
+options:["To do the right thing","To make a mistake","To speak loudly","To hit someone"],
+answer:0,
+explanation:"To hit the nail on the head means to say or do something exactly right."
+},
+{
+q:"2) A blessing in disguise means:",
+options:["A hidden problem","A good thing that seemed bad at first","A visible gift","A false blessing"],
+answer:1,
+explanation:"A blessing in disguise is something good that appears bad initially."
+},
+{
+q:"3) Once in a blue moon means:",
+options:["Very often","Rarely","At night","Every month"],
+answer:1,
+explanation:"Once in a blue moon means something that happens very rarely."
+},
+{
+q:"4) To spill the beans means:",
+options:["To waste food","To reveal a secret","To cook food","To plant seeds"],
+answer:1,
+explanation:"Spill the beans means to reveal a secret."
+},
+{
+q:"5) Burn the midnight oil means:",
+options:["Waste oil","Work late into the night","Light a fire","Sleep early"],
+answer:1,
+explanation:"Burn the midnight oil means working late at night."
+},
+{
+q:"6) At the eleventh hour means:",
+options:["Too late","At the last moment","Early","At night"],
+answer:1,
+explanation:"At the eleventh hour means at the very last moment."
+},
+{
+q:"7) To beat around the bush means:",
+options:["Avoid the main topic","Hit plants","Speak clearly","Run fast"],
+answer:0,
+explanation:"Beat around the bush means avoiding the main issue."
+},
+{
+q:"8) A piece of cake means:",
+options:["Something difficult","Something easy","A dessert","A reward"],
+answer:1,
+explanation:"A piece of cake means something very easy."
+},
+{
+q:"9) To cry over spilt milk means:",
+options:["To complain unnecessarily","To regret something that cannot be changed","To waste milk","To cry loudly"],
+answer:1,
+explanation:"It means regretting something that cannot be undone."
+},
+{
+q:"10) In hot water means:",
+options:["Taking a bath","In trouble","Feeling warm","In a hurry"],
+answer:1,
+explanation:"In hot water means being in trouble."
+}
+];
+
+let index = 0;
+
+function loadQuestion(){
+    const q = questions[index];
+    document.getElementById("question").innerText = q.q;
+    const optDiv = document.getElementById("options");
+    optDiv.innerHTML = "";
+
+    document.getElementById("explanation").style.display = "none";
+    document.getElementById("nextBtn").style.display = "none";
+    document.getElementById("explainBtn").style.display = "none";
+    document.getElementById("prevBtn").disabled = index === 0;
+
+    q.options.forEach((opt,i)=>{
+        const d = document.createElement("div");
+        d.className = "option";
+        d.innerText = opt;
+        d.onclick = ()=>checkAnswer(d,i);
+        optDiv.appendChild(d);
+    });
+}
+
+function checkAnswer(selected,i){
+    const q = questions[index];
+    const opts = document.querySelectorAll(".option");
+
+    opts.forEach((o,idx)=>{
+        o.onclick = null;
+        if(idx === q.answer) o.classList.add("correct");
+    });
+
+    if(i !== q.answer) selected.classList.add("wrong");
+
+    document.getElementById("explanation").innerText = q.explanation;
+    document.getElementById("nextBtn").style.display = "inline-block";
+    document.getElementById("explainBtn").style.display = "inline-block";
+}
+
+function toggleExplanation(){
+    const e = document.getElementById("explanation");
+    e.style.display = e.style.display === "none" ? "block" : "none";
+}
+
+function nextQuestion(){
+    index++;
+    if(index < questions.length){
+        loadQuestion();
+    } else {
+        document.getElementById("card").innerHTML =
+        "<h2>🎉 Quiz Completed!</h2><p>You have finished Idioms and Phrases.</p>";
+    }
+}
+
+function prevQuestion(){
+    if(index > 0){
+        index--;
+        loadQuestion();
+    }
+}
+
+loadQuestion();
+</script>
+
+</body>
+</html>

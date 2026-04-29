@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Change of Voice Quiz</title>
+
+<style>
+body{
+    margin:0;
+    min-height:100vh;
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg,#7588db,#8859b7);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    padding:30px;
+}
+.card{
+    background:#ffffff;
+    max-width:900px;
+    width:100%;
+    padding:25px;
+    border-radius:14px;
+    box-shadow:0 15px 30px rgba(0,0,0,0.3);
+}
+.question{
+    font-size:18px;
+    font-weight:bold;
+    margin-bottom:18px;
+}
+.option{
+    padding:12px;
+    border:2px solid #e5e7eb;
+    border-radius:8px;
+    margin-bottom:12px;
+    cursor:pointer;
+}
+.option:hover{background:#f9fafb;}
+.correct{
+    background:#dcfce7;
+    border-color:#22c55e;
+    font-weight:bold;
+}
+.wrong{
+    background:#fee2e2;
+    border-color:#ef4444;
+    font-weight:bold;
+}
+button{
+    padding:10px 16px;
+    border:none;
+    border-radius:6px;
+    cursor:pointer;
+    margin-top:12px;
+}
+#prevBtn{background:#f59e0b;color:#fff;}
+#nextBtn{background:#16a34a;color:#fff;display:none;}
+#explainBtn{background:#2563eb;color:#fff;display:none;}
+.explanation{
+    margin-top:15px;
+    padding:15px;
+    background:#f1f5f9;
+    border-left:4px solid #2563eb;
+    display:none;
+}
+</style>
+</head>
+
+<body>
+
+<div class="card" id="card">
+    <div class="question" id="question"></div>
+    <div id="options"></div>
+
+    <button id="prevBtn" onclick="prevQuestion()">Previous</button>
+    <button id="explainBtn" onclick="toggleExplanation()">Show Explanation</button>
+    <button id="nextBtn" onclick="nextQuestion()">Next</button>
+
+    <div class="explanation" id="explanation"></div>
+</div>
+
+<script>
+const questions = [
+{
+q:"1) Active: She writes a letter.",
+options:[
+"A letter was written by her.",
+"A letter is written by her.",
+"A letter has written by her.",
+"A letter is being write by her."
+],
+answer:1,
+explanation:"Present simple active → Present simple passive: is/are + past participle."
+},
+{
+q:"2) Active: He is playing cricket.",
+options:[
+"Cricket was played by him.",
+"Cricket is played by him.",
+"Cricket is being played by him.",
+"Cricket has been played by him."
+],
+answer:2,
+explanation:"Present continuous → is/are being + past participle."
+},
+{
+q:"3) Active: They completed the work.",
+options:[
+"The work was completed by them.",
+"The work is completed by them.",
+"The work has completed by them.",
+"The work had been complete."
+],
+answer:0,
+explanation:"Past simple → was/were + past participle."
+},
+{
+q:"4) Active: She will cook food.",
+options:[
+"Food is cooked by her.",
+"Food will be cooked by her.",
+"Food was cooked by her.",
+"Food has been cooked by her."
+],
+answer:1,
+explanation:"Future simple → will be + past participle."
+},
+{
+q:"5) Active: Ram has written a book.",
+options:[
+"A book was written by Ram.",
+"A book is written by Ram.",
+"A book has been written by Ram.",
+"A book had been written by Ram."
+],
+answer:2,
+explanation:"Present perfect → has/have been + past participle."
+},
+{
+q:"6) Active: The teacher teaches us English.",
+options:[
+"We were taught English by the teacher.",
+"English is taught to us by the teacher.",
+"English was teaching us.",
+"English teaches us."
+],
+answer:1,
+explanation:"Present simple passive form is correct here."
+},
+{
+q:"7) Active: Someone stole my bag.",
+options:[
+"My bag is stolen.",
+"My bag has been stolen.",
+"My bag was stolen.",
+"My bag had stolen."
+],
+answer:2,
+explanation:"Past simple passive → was/were + past participle."
+},
+{
+q:"8) Active: They are watching a movie.",
+options:[
+"A movie was watched by them.",
+"A movie is watched by them.",
+"A movie is being watched by them.",
+"A movie has been watched by them."
+],
+answer:2,
+explanation:"Present continuous passive → is/are being + past participle."
+},
+{
+q:"9) Active: He had finished the task.",
+options:[
+"The task was finished by him.",
+"The task is finished by him.",
+"The task had been finished by him.",
+"The task has been finished by him."
+],
+answer:2,
+explanation:"Past perfect → had been + past participle."
+},
+{
+q:"10) Active: Who broke the window?",
+options:[
+"By whom the window was broken?",
+"By whom was the window broken?",
+"Who was broken the window?",
+"By who the window broke?"
+],
+answer:1,
+explanation:"Interrogative passive form starts with auxiliary verb."
+}
+];
+
+let index = 0;
+
+function loadQuestion(){
+    const q = questions[index];
+    document.getElementById("question").innerText = q.q;
+    const optDiv = document.getElementById("options");
+    optDiv.innerHTML = "";
+
+    document.getElementById("explanation").style.display = "none";
+    document.getElementById("nextBtn").style.display = "none";
+    document.getElementById("explainBtn").style.display = "none";
+    document.getElementById("prevBtn").disabled = index === 0;
+
+    q.options.forEach((opt,i)=>{
+        const d = document.createElement("div");
+        d.className = "option";
+        d.innerText = opt;
+        d.onclick = ()=>checkAnswer(d,i);
+        optDiv.appendChild(d);
+    });
+}
+
+function checkAnswer(selected,i){
+    const q = questions[index];
+    const opts = document.querySelectorAll(".option");
+
+    opts.forEach((o,idx)=>{
+        o.onclick = null;
+        if(idx === q.answer) o.classList.add("correct");
+    });
+
+    if(i !== q.answer) selected.classList.add("wrong");
+
+    document.getElementById("explanation").innerText = q.explanation;
+    document.getElementById("nextBtn").style.display = "inline-block";
+    document.getElementById("explainBtn").style.display = "inline-block";
+}
+
+function toggleExplanation(){
+    const e = document.getElementById("explanation");
+    e.style.display = e.style.display === "none" ? "block" : "none";
+}
+
+function nextQuestion(){
+    index++;
+    if(index < questions.length){
+        loadQuestion();
+    } else {
+        document.getElementById("card").innerHTML =
+        "<h2>🎉 Quiz Completed!</h2><p>You have finished Change of Voice.</p>";
+    }
+}
+
+function prevQuestion(){
+    if(index > 0){
+        index--;
+        loadQuestion();
+    }
+}
+
+loadQuestion();
+</script>
+
+</body>
+</html>
